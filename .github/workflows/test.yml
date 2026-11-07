@@ -1,0 +1,19 @@
+name: test
+
+on:
+  push:
+  pull_request:
+
+jobs:
+  glue:
+    name: Glue tests under Node 24 against the JavaScript SDK
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '24'
+      # The glue needs the JavaScript SDK release that carries the persisted
+      # queue, origins, signing and device fields.
+      - run: npm install --no-save "ravensight@>=0.7.0"
+      - run: npm test

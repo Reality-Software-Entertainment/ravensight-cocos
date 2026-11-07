@@ -1,0 +1,7 @@
+{
+  "name": "ravensight-cocos-example",
+  "private": true,
+  "dependencies": {
+    "ravensight": ">=0.7.0"
+  }
+}
