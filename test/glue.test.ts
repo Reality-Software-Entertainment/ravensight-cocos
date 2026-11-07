@@ -296,3 +296,47 @@ test('without a key the client is inert: no requests, no storage', async () => {
   assert.equal(local.map.size, 0);
   await rs.dispose();
 });
+
+test('error queue rules on native: opt-out deletes the queue in sys.localStorage, and no trail is stored', async () => {
+  const state = { offline: false };
+  const local = memoryLocalStorage();
+  const { FakeXHR } = fakeXhr(server(state));
+  const rs = createRavensight(
+    { ingestKey: 'gt_live_k', apiUrl: 'https://api.test', autoFlushMs: 0, captureErrors: false },
+    { sys: { isNative: true, platform: 'ANDROID', localStorage: local }, fetch: xhrFetch(FakeXHR) as unknown as typeof fetch },
+  );
+  await settle();
+  state.offline = true;
+  rs.client.track('pickup');
+  rs.client.trackError({ severity: 'error', message: 'kept until opt-out' });
+  await rs.client.flush();
+  await settle();
+  const queueKeys = () => [...local.map.keys()].filter((k) => k.startsWith('ravensight_queue_') && local.map.get(k));
+  assert.ok(queueKeys().length > 0, 'saved while offline');
+  for (const value of local.map.values()) assert.equal(value.includes('rs_trail'), false);
+  rs.client.setEnabled(false);
+  await settle();
+  assert.equal(queueKeys().length, 0, 'opt-out deletes the saved queue');
+  await rs.dispose();
+});
+
+test('the SDK sends through the XMLHttpRequest it found at start, so a later capture wrapper never sees its own requests', async () => {
+  const original = fakeXhr(() => ({ status: 200, body: {} }));
+  const wrapper = fakeXhr(() => ({ status: 200, body: {} }));
+  const g = globalThis as { fetch?: unknown; XMLHttpRequest?: unknown };
+  const savedFetch = g.fetch;
+  const savedXhr = g.XMLHttpRequest;
+  try {
+    delete g.fetch;
+    g.XMLHttpRequest = original.FakeXHR;
+    const send = chooseFetch({ sys: {} }) as unknown as (url: string) => Promise<unknown>;
+    g.XMLHttpRequest = wrapper.FakeXHR; // what an error-capture hook installs later
+    await send('https://api.test/x');
+    assert.equal(original.seen.length, 1);
+    assert.equal(wrapper.seen.length, 0);
+  } finally {
+    g.fetch = savedFetch;
+    if (savedXhr === undefined) delete g.XMLHttpRequest;
+    else g.XMLHttpRequest = savedXhr;
+  }
+});
