@@ -37,7 +37,7 @@ The glue gives it what each build has.
 | Error capture | The JavaScript SDK's window, fetch and XHR hooks. | Web: as the JavaScript SDK. Native: the hooks install where the engine's adapter provides `window` and `XMLHttpRequest`; not verified on a device. |
 | SDK name on the session | The JavaScript SDK sends `js/<version>`. | Degraded: sessions from Cocos read as the JavaScript SDK until it can carry a wrapper name. |
 | Mini game network rules | Hosts allow requests only to domains listed in their console. | An owner step for each game: add `api.ravensight.io` to the host's allowed request domains. |
-| Packaging | npm packages in the project; scripts under `assets/`. | Possible: `npm install ravensight` in the project, then copy `assets/ravensight` (or import the Asset Store package). |
+| Packaging | npm packages in the project; scripts under `assets/`. | Possible: `npm install ravensight` in the project, then copy `assets/ravensight` from this repository. There is no store package. |
 
 ## Contract items degraded
 
@@ -56,4 +56,4 @@ The glue gives it what each build has.
    offline then relaunch with the origin, and opt-out.
 2. Build for WeChat with the domain allowed, and confirm the same.
 3. Confirm `import ... from 'ravensight'` resolves the package's ES module
-   in the Creator version you list on the Asset Store.
+   in each Creator 3.x version the README claims.

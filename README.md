@@ -4,9 +4,11 @@ Player analytics for Cocos Creator 3.x games: sessions, events, retention,
 levels, purchases, errors, ads and attribution, remote config and
 experiments, sent to [Ravensight](https://ravensight.io).
 
-Version 0.1.0. Beta: the glue is tested under Node against the Ravensight
-JavaScript SDK and a fake server, but has not yet run inside a Cocos build.
-See [docs/FEASIBILITY.md](docs/FEASIBILITY.md).
+Preview: not yet verified inside Cocos Creator; tested with the glue under
+Node 24 against the Ravensight JavaScript SDK and a fake server.
+
+Version 0.1.0. What each engine feature maps to, and what is degraded, is in
+[docs/FEASIBILITY.md](docs/FEASIBILITY.md).
 
 This package is the Ravensight JavaScript SDK (`ravensight` on npm) with a
 small glue file for Cocos builds. The client you call is the JavaScript
@@ -14,9 +16,14 @@ SDK's, so its documentation applies in full.
 
 ## Install
 
+There is no store package and no release download yet. The glue comes from
+this repository,
+[ravensight-cocos](https://github.com/Reality-Software-Entertainment/ravensight-cocos)
+(tag `v0.2.0`), and the JavaScript SDK from npm.
+
 1. In your Cocos project's root: `npm install ravensight` (0.7.0 or later).
-2. Copy this repository's `assets/ravensight` folder into your project's
-   `assets` folder (or import the Asset Store package).
+2. Copy the `assets/ravensight` folder of this repository into your
+   project's `assets` folder.
 3. Add **RavensightComponent** to a node in your first scene and fill in
    your ingest key in the Inspector. The node is kept across scene loads.
 
@@ -84,9 +91,11 @@ new id.
 ## Running the tests
 
 ```
-npm install --no-save ravensight
-npm test
+npm install --no-save ravensight   # the JavaScript SDK the glue runs on
+npm test                           # Node 24
 ```
+
+Install the local checks once per clone: `git config core.hooksPath .githooks`. The pre-push hook then runs this repository's tests before every push, with a time limit, and refuses the push if they fail. CI runs nightly and on demand, not on pushes or pull requests, so this hook is where a change is checked first.
 
 ## License
 
