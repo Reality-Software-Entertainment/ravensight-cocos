@@ -11,6 +11,9 @@
   "peerDependencies": {
     "ravensight": ">=0.7.0"
   },
+  "devDependencies": {
+    "ravensight": ">=0.7.0"
+  },
   "scripts": {
     "test": "node --test \"test/*.test.ts\""
   },

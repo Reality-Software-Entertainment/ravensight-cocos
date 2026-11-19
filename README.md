@@ -191,11 +191,15 @@ makes no device id, until `setEnabled(true)`, and saves the yes.
 ## Running the tests
 
 ```
-npm install --no-save ravensight   # the JavaScript SDK the glue runs on
-npm test                           # Node 24
+npm ci      # the JavaScript SDK the glue runs on, at the version package-lock.json locks
+npm test    # Node 24
 ```
 
-Install the local checks once per clone: `git config core.hooksPath .githooks`. The pre-push hook then runs this repository's tests before every push, with a time limit, and refuses the push if they fail. CI runs nightly and on demand, not on pushes or pull requests, so this hook is where a change is checked first.
+The lockfile pins the `ravensight` version the tests run on (0.11.0 today).
+The identify and `setCampaignLink` tests need 0.12.0 or newer, so with the
+locked version they are skipped and say why.
+
+Install the local checks once per clone: `git config core.hooksPath .githooks`. The pre-push hook then runs this repository's tests before every push, with a time limit, and refuses the push if they fail. CI runs nightly and on demand, not on pushes or pull requests, so this hook is where a change is checked first. `sh .githooks/test-pre-push.sh` tests the hook's refuse paths.
 
 ## License
 

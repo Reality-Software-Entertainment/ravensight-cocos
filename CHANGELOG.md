@@ -25,6 +25,8 @@ the project; everything else still runs on 0.7.0 or newer.
 - The README is marked preview and installs from this repository; there is
   no store package. CI runs nightly on weekdays and on demand instead of on
   every push, and a pre-push hook in `.githooks` runs the tests first.
+- `package-lock.json` is committed; CI and the pre-push hook install with
+  `npm ci`, so a run is reproducible from the commit.
 - The README's privacy notes now say a default opt-out is not saved by the
   SDK, and that sessions read as the JavaScript SDK.
 
