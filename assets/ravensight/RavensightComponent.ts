@@ -14,7 +14,11 @@ export class RavensightComponent extends Component {
   /** The running SDK, or null before the component loads or without a key. */
   static instance: RavensightCocos | null = null;
 
-  /** The JavaScript SDK client: track, trackError, trackAd, getConfig and the rest. */
+  /**
+   * The JavaScript SDK client: track, trackError, trackAd, getConfig and the
+   * rest, and with `ravensight` 0.12.0 or newer identify, resetIdentity,
+   * isIdentified and setCampaignLink (see the README).
+   */
   static get client() {
     return RavensightComponent.instance ? RavensightComponent.instance.client : null;
   }

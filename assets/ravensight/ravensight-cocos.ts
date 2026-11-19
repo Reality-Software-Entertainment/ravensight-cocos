@@ -2,8 +2,10 @@
 // Ravensight JavaScript SDK (the `ravensight` npm package).
 //
 // Everything about delivery, the saved queue, signing, sessions, error
-// capture, ads, attribution and experiments is the JavaScript SDK's own
-// code; this file only gives it what a Cocos build has:
+// capture, ads, attribution, experiments, identify (the salted account
+// hash, kept beside the device id) and campaign links (the page's rs_link
+// on the web, setCampaignLink elsewhere) is the JavaScript SDK's own code;
+// this file only gives it what a Cocos build has:
 //
 //   * a fetch over the engine's XMLHttpRequest where a native build has no
 //     fetch,
@@ -20,7 +22,7 @@
 
 import Ravensight from 'ravensight';
 
-export const COCOS_SDK_VERSION = '0.1.0';
+export const COCOS_SDK_VERSION = '0.2.0';
 
 /** The parts of `cc.sys` this file reads. */
 export interface CocosSys {
@@ -268,7 +270,11 @@ export function cocosStorage(local: CocosSys['localStorage']): { getItem(key: st
 // --- the client --------------------------------------------------------------
 
 export interface RavensightCocos {
-  /** The JavaScript SDK client: track, trackError, trackAd, getConfig and the rest. */
+  /**
+   * The JavaScript SDK client: track, trackError, trackAd, getConfig and the
+   * rest, and with `ravensight` 0.12.0 or newer identify, resetIdentity,
+   * isIdentified and setCampaignLink.
+   */
   client: InstanceType<typeof Ravensight>;
   platform: string;
   /** Stops the engine hooks and disposes the client (flushing first). */
