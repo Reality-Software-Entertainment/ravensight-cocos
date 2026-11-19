@@ -22,7 +22,7 @@ The glue gives it what each build has.
 |---|---|---|---|
 | Web (`sys.isBrowser`) | The browser's `fetch` | The browser's `localStorage`, as the JavaScript SDK does itself | The JavaScript SDK's page hide, `game_started` and `game_exited` |
 | Native (iOS, Android, Windows, macOS, OpenHarmony) | `fetch` where the engine has it, else a fetch over the engine's `XMLHttpRequest` | `sys.localStorage` | The glue: `game_started` at start, a flush on `Game.EVENT_HIDE`, `game_exited` on `Game.EVENT_CLOSE` |
-| Mini game hosts (WeChat, ByteDance, and the rest) | The host adapter's `XMLHttpRequest` | The host adapter's `sys.localStorage` | As native |
+| Mini game hosts (every host Cocos Creator builds a mini game for) | The host adapter's `XMLHttpRequest` | The host adapter's `sys.localStorage` | As native |
 
 ## Verdicts
 
@@ -58,7 +58,7 @@ The glue gives it what each build has.
 1. Build the example for web, Android and iOS from Cocos Creator 3.8 and
    run it against a staging key: a session, a batch, a 429 `Retry-After`,
    offline then relaunch with the origin, and opt-out.
-2. Build for WeChat with the domain allowed, and confirm the same.
+2. Build for one mini game host with the domain allowed, and confirm the same.
 3. Confirm `import ... from 'ravensight'` resolves the package's ES module
    in each Creator 3.x version the README claims.
 4. Against a server that offers identify: sign in on a native build and
